@@ -3,8 +3,8 @@
 **Dreamer Linkora** is a responsive URL shortener frontend hosted on GitHub Pages.
 
 ## Features
-- Shorten URLs using the public da.gd shortener endpoint
-- Optional custom alias, subject to da.gd availability and supported alias rules
+- Shorten URLs using the public spoo.me endpoint
+- Optional custom alias (up to 16 alphanumeric characters)
 - Indonesian / English interface
 - Dark / light theme
 - Recent-link history stored in the current browser
@@ -19,8 +19,8 @@ Your site will be available at `https://dreamerthatdeath.github.io/linkora/`.
 
 ## Important notes
 - The website remains hosted on GitHub Pages.
-- Shortened URLs are created by da.gd, so their domain is `da.gd`. This does not change the website's own address.
-- No API key is required by the current public da.gd endpoint.
-- Custom aliases may be unavailable if already taken or rejected by the provider.
+- Shortened URLs are created by spoo.me, and normal short links redirect to their saved destination.
+- The public endpoint does not require an API key. Anonymous use is rate-limited.
+- The provider may block links it identifies as unsafe or abusive.
+- Custom aliases must be unique and contain only letters and numbers, up to 16 characters.
 - Recent-link history is stored only in the browser that created it. It is not a shared account database.
-- The frontend does not expose a private API key.
