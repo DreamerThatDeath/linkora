@@ -32,7 +32,7 @@ const translations = {
     workspace: "RUANG KERJAMU", recentTitle: "Link terbaru",
     clear: "Hapus riwayat", empty: "Link yang kamu persingkat akan muncul di sini.",
     invalidUrl: "Masukkan URL valid yang diawali http:// atau https://.",
-    invalidAlias: "Alias hanya boleh berisi huruf dan angka, maksimal 16 karakter.",
+    invalidAlias: "Alias harus 3–16 karakter, hanya huruf, angka, tanda hubung, atau underscore.",
     creating: "Sedang membuat...", failed: "Gagal membuat link: "
   },
   en: {
@@ -51,7 +51,7 @@ const translations = {
     workspace: "YOUR WORKSPACE", recentTitle: "Recent links",
     clear: "Clear history", empty: "Your shortened links will appear here.",
     invalidUrl: "Enter a valid URL starting with http:// or https://.",
-    invalidAlias: "Alias can contain only letters and numbers, up to 16 characters.",
+    invalidAlias: "Alias must be 3–16 characters using letters, numbers, hyphens, or underscores.",
     creating: "Creating...", failed: "Could not create link: "
   }
 };
@@ -119,35 +119,42 @@ function renderHistory() {
   });
 }
 
-// Spoo.me creates normal short URLs that redirect to the saved destination.
+// Use Spoo.me's current v1 JSON API. Anonymous shortening is supported.
 async function shortenUrl(original, alias) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
-  const payload = new URLSearchParams({ url: original });
-  if (alias) payload.set("alias", alias);
+
+  const payload = { long_url: original };
+  if (alias) payload.alias = alias;
 
   try {
-    const response = await fetch("https://spoo.me/", {
+    const response = await fetch("https://spoo.me/api/v1/shorten", {
       method: "POST",
       headers: {
         "Accept": "application/json",
-        "Content-Type": "application/x-www-form-urlencoded"
+        "Content-Type": "application/json"
       },
-      body: payload,
+      body: JSON.stringify(payload),
       signal: controller.signal,
       cache: "no-store"
     });
 
     const data = await response.json().catch(() => ({}));
+
     if (!response.ok) {
-      throw new Error(data.detail || data.message || data.error ||
-        ("Provider returned HTTP " + response.status));
+      const details = Array.isArray(data.detail)
+        ? data.detail.map((item) => item.msg || JSON.stringify(item)).join(", ")
+        : "";
+      throw new Error(
+        data.error || data.message || details ||
+        data.code || ("Provider returned HTTP " + response.status)
+      );
     }
 
     const short = data.short_url;
     if (typeof short !== "string" ||
         !/^https:\/\/spoo\.me\/[A-Za-z0-9_-]+$/i.test(short)) {
-      throw new Error(data.detail || "Provider returned an invalid short URL.");
+      throw new Error("Provider returned an invalid short URL.");
     }
     return short;
   } catch (error) {
@@ -187,7 +194,7 @@ $("shortenForm").addEventListener("submit", async (event) => {
     return;
   }
 
-  if (alias && !/^[A-Za-z0-9]{1,16}$/.test(alias)) {
+  if (alias && !/^[A-Za-z0-9_-]{3,16}$/.test(alias)) {
     errorBox.textContent = translations[language].invalidAlias;
     errorBox.hidden = false;
     return;
