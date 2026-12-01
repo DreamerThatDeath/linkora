@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#090711">
   <meta name="color-scheme" content="dark">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="dlinkora-logo.svg">
+  <link rel="apple-touch-icon" href="dlinkora-logo.svg">
   <meta name="description" content="DLINKORA by Dreamer Studio. Shorten long URLs into simple, shareable links.">
   <title>DLINKORA — Dreamer Linkora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +18,7 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">↗</span><span>DLINKORA<span class="dot">.</span></span></a>
+    <a class="brand" href="#"><img class="brand-logo" src="dlinkora-logo.svg" alt="" aria-hidden="true"><span>DLINKORA<span class="dot">.</span></span></a>
     <div class="top-actions">
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
         <span></span><span></span><span></span>
@@ -26,7 +28,7 @@
       <a href="#shorten" data-i18n="navShorten">Buat link</a>
       <a href="#recent" data-i18n="navRecent">Link terbaru</a>
       <button class="menu-language" id="langToggle" type="button">Bahasa: Indonesia</button>
-      <button class="install-btn menu-install" id="installBtn" type="button"><span>↓</span><span data-i18n="install">Install PWA</span></button>
+      <button class="install-btn menu-install" id="installBtn" type="button"><span class="install-icon">↓</span><span data-i18n="install">Install PWA</span></button>
     </div>
   </header>
   <main>
@@ -60,7 +62,7 @@
       <div class="history-list" id="historyList"><div class="empty-state"><span>⌁</span><p data-i18n="empty">Your shortened links will appear here.</p></div></div>
     </section>
   </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>DLINKORA<span class="dot">.</span></span></a><span>Dreamer Linkora · Made for links that go places.</span><span>© 2026 DLINKORA</span></footer>
+  <footer><a class="brand footer-brand" href="#"><img class="brand-logo" src="dlinkora-logo.svg" alt="" aria-hidden="true"><span>DLINKORA<span class="dot">.</span></span></a><span>Dreamer Linkora · Made for links that go places.</span><span>© 2026 DLINKORA</span></footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
