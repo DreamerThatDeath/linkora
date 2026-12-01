@@ -235,21 +235,28 @@ $("makeAnother").addEventListener("click", () => {
 const menuToggle = $("menuToggle");
 const siteMenu = $("siteMenu");
 
-function closeMenu() {
-  siteMenu.hidden = true;
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", translations[language].menuOpen);
+function setMenuOpen(open) {
+  siteMenu.hidden = !open;
+  siteMenu.style.display = open ? "grid" : "none";
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label",
+    open ? translations[language].menuClose : translations[language].menuOpen);
 }
 
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  siteMenu.hidden = open;
-  menuToggle.setAttribute("aria-expanded", String(!open));
-  menuToggle.setAttribute("aria-label",
-    open ? translations[language].menuOpen : translations[language].menuClose);
+function closeMenu() {
+  setMenuOpen(false);
+}
+
+menuToggle.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  setMenuOpen(!isOpen);
 });
 
-$("langToggle").addEventListener("click", () => {
+$("langToggle").addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
   language = language === "id" ? "en" : "id";
   setLanguage();
   renderHistory();
@@ -260,7 +267,8 @@ siteMenu.querySelectorAll("a").forEach((link) => {
 });
 
 document.addEventListener("click", (event) => {
-  if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+  if (menuToggle.getAttribute("aria-expanded") === "true" &&
+      !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
     closeMenu();
   }
 });
@@ -279,11 +287,19 @@ $("clearHistory").addEventListener("click", () => {
 // PWA installation: show the install control only when the browser supports it.
 let deferredInstallPrompt = null;
 const installButton = $("installBtn");
+const isAppInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+if (isAppInstalled) {
+  installButton.hidden = true;
+  installButton.style.display = "none";
+}
 
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
+  if (isAppInstalled) return;
   deferredInstallPrompt = event;
   installButton.hidden = false;
+  installButton.style.display = "flex";
 });
 
 installButton.addEventListener("click", async () => {
@@ -296,12 +312,18 @@ installButton.addEventListener("click", async () => {
   }
 
   deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
+  const choice = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
+  if (choice && choice.outcome === "accepted") {
+    installButton.hidden = true;
+    installButton.style.display = "none";
+  }
   closeMenu();
 });
 
 window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+  installButton.style.display = "none";
   closeMenu();
   showToast(language === "id" ? "DLINKORA berhasil dipasang!" : "DLINKORA installed!");
 });
