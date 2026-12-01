@@ -1,9 +1,9 @@
-const CACHE_NAME = "dlinkora-pwa-v4";
+const CACHE_NAME = "dlinkora-pwa-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
-  "./app.js",
+  "./app.js?v=5",
   "./manifest.json",
   "./dlinkora-logo.svg"
 ];
