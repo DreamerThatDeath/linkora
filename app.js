@@ -65,6 +65,8 @@ function setLanguage() {
   });
   document.documentElement.lang = language;
   $("langToggle").textContent = t.languageLabel;
+  const installLabel = $("installBtn").querySelector("[data-i18n=\"install\"]");
+  if (installLabel) installLabel.textContent = t.install;
   $("menuToggle").setAttribute("aria-label",
     $("menuToggle").getAttribute("aria-expanded") === "true" ? t.menuClose : t.menuOpen);
 }
