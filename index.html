@@ -32,11 +32,11 @@
           <label for="longUrl" data-i18n="urlLabel">URL panjang kamu</label>
           <div class="url-field"><span class="field-icon">↗</span><input id="longUrl" type="url" placeholder="https://example.com/your/very/long/link" required autocomplete="url"></div>
           <div class="custom-row">
-            <div class="custom-label"><label for="alias" data-i18n="aliasLabel">Custom alias <span>(opsional)</span></label><small data-i18n="aliasHint">Pilih akhiran link sendiri jika masih tersedia.</small></div>
-            <div class="alias-field"><span>da.gd/</span><input id="alias" type="text" maxlength="40" placeholder="nama-keren" autocomplete="off"></div>
+            <div class="custom-label"><label for="alias" data-i18n="aliasLabel">Custom alias <span>(opsional)</span></label><small data-i18n="aliasHint">Maksimal 16 karakter, hanya huruf dan angka.</small></div>
+            <div class="alias-field"><span>spoo.me/</span><input id="alias" type="text" maxlength="16" placeholder="namakeren" autocomplete="off"></div>
           </div>
           <button class="primary-btn" id="submitBtn" type="submit"><span data-i18n="submit">Shorten link</span><b>↗</b></button>
-          <p class="fineprint" data-i18n="fineprint">Short link disediakan oleh da.gd. Alias mengikuti ketersediaan.</p>
+          <p class="fineprint" data-i18n="fineprint">Didukung oleh spoo.me. Link akan diarahkan langsung ke tujuan.</p>
         </form>
         <div class="result" id="result" hidden>
           <div class="result-head"><span class="success-icon">✓</span><div><strong data-i18n="success">Your link is ready</strong><small data-i18n="successSub">Copy it and share it anywhere.</small></div></div>
@@ -45,7 +45,7 @@
         </div>
         <p class="error" id="error" role="alert" hidden></p>
       </section>
-      <div class="trust-row"><span>✦ <span data-i18n="fast">Fast redirects</span></span><span>✦ <span data-i18n="simple">Simple by design</span></span><span>✦ <span data-i18n="free">Free to use</span></span></div>
+      <div class="trust-row"><span>✦ <span data-i18n="fast">Direct redirect</span></span><span>✦ <span data-i18n="simple">Simple by design</span></span><span>✦ <span data-i18n="free">Free to use</span></span></div>
     </section>
     <section class="recent-section" id="recent">
       <div class="section-heading"><div><div class="eyebrow muted" data-i18n="workspace">YOUR WORKSPACE</div><h2 data-i18n="recentTitle">Recent links</h2></div><button class="clear-btn" id="clearHistory" data-i18n="clear">Clear history</button></div>
