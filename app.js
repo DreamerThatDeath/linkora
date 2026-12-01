@@ -34,7 +34,7 @@ const translations = {
     invalidUrl: "Masukkan URL valid yang diawali http:// atau https://.",
     invalidAlias: "Alias maksimal 14 karakter dan hanya boleh berisi huruf atau angka.",
     creating: "Sedang membuat...", failed: "Gagal membuat link: ",
-    footerTagline: "Dibuat untuk link yang menjangkau lebih jauh.", footerLocal: "LINK SIMPEL · TANPA RIBET", footerCopyright: "© 2026 DLINKORA", supportEyebrow: "DUKUNG KREATOR", supportTitle: "Suka DLINKORA?", supportDesc: "Dukung pengembangan DLINKORA dan proyek Dreamer Studio lainnya.", supportLink: "Dukung via Saweria",
+    footerTagline: "DIBUAT UNTUK LINK YANG MENJANGKAU LEBIH JAUH ✳ 2026", footerLocal: "LINK SIMPEL • TANPA RIBET", supportEyebrow: "DUKUNG KREATOR", supportTitle: "Suka DLINKORA?", supportDesc: "Dukung pengembangan DLINKORA dan proyek Dreamer Studio lainnya.", supportLink: "Dukung via Saweria ↗",
     install: "Install app", languageLabel: "Bahasa: Indonesia", menuOpen: "Buka menu", menuClose: "Tutup menu"
   },
   en: {
@@ -55,7 +55,7 @@ const translations = {
     invalidUrl: "Enter a valid URL starting with http:// or https://.",
     invalidAlias: "Alias must be up to 14 characters and use letters or numbers only.",
     creating: "Creating...", failed: "Could not create link: ",
-    footerTagline: "Made for links that go places.", footerLocal: "SIMPLE LINKS · NO COMPLICATIONS", footerCopyright: "© 2026 DLINKORA", supportEyebrow: "SUPPORT THE CREATOR", supportTitle: "Enjoying DLINKORA?", supportDesc: "Support the development of DLINKORA and more Dreamer Studio projects.", supportLink: "Support via Saweria",
+    footerTagline: "MADE FOR LINKS THAT GO PLACES ✳ 2026", footerLocal: "SIMPLE LINKS • NO COMPLICATIONS", supportEyebrow: "SUPPORT THE CREATOR", supportTitle: "Enjoying DLINKORA?", supportDesc: "Support the development of DLINKORA and more Dreamer Studio projects.", supportLink: "Support via Saweria ↗",
     install: "Install app", languageLabel: "Language: English", menuOpen: "Open menu", menuClose: "Close menu"
   }
 };
