@@ -234,12 +234,6 @@ $("langToggle").addEventListener("click", () => {
   renderHistory();
 });
 
-$("themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("light");
-  localStorage.setItem("linkora-theme",
-    document.body.classList.contains("light") ? "light" : "dark");
-});
-
 $("clearHistory").addEventListener("click", () => {
   historyItems = [];
   localStorage.removeItem(HISTORY_KEY);
