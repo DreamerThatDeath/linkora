@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090711">
-  <title>LINKORA — Shorten the distance</title>
+  <meta name="description" content="DLINKORA by Dreamer Studio. Shorten long URLs into simple, shareable links.">
+  <title>DLINKORA — Dreamer Linkora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">↗</span><span>linkora<span class="dot">.</span></span></a>
+    <a class="brand" href="#"><span class="brand-mark">↗</span><span>DLINKORA<span class="dot">.</span></span></a>
     <nav><a href="#shorten" data-i18n="navShorten">Shorten</a><a href="#recent" data-i18n="navRecent">Recent links</a></nav>
     <div class="top-actions">
       <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
@@ -22,20 +23,20 @@
   </header>
   <main>
     <section class="hero" id="shorten">
-      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR LINK, REIMAGINED</span></div>
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">DREAMER LINKORA</span></div>
       <h1 data-i18n="headline">Long links.<br><span>Short story.</span></h1>
       <p class="hero-copy" data-i18n="subhead">Ubah URL panjang jadi link ringkas yang siap dibagikan. Cepat, simpel, tanpa drama.</p>
       <section class="shortener-card">
-        <div class="card-top"><span class="live-dot"></span><span data-i18n="cardLabel">LINK SHORTENER</span><span class="secure">↗ LINKORA</span></div>
+        <div class="card-top"><span class="live-dot"></span><span data-i18n="cardLabel">LINK SHORTENER</span><span class="secure">↗ DLINKORA</span></div>
         <form id="shortenForm">
           <label for="longUrl" data-i18n="urlLabel">URL panjang kamu</label>
           <div class="url-field"><span class="field-icon">↗</span><input id="longUrl" type="url" placeholder="https://example.com/your/very/long/link" required autocomplete="url"></div>
           <div class="custom-row">
-            <div class="custom-label"><label for="alias" data-i18n="aliasLabel">Custom alias <span>(opsional)</span></label><small data-i18n="aliasHint">Bikin bagian akhir link sesuai keinginanmu.</small></div>
-            <div class="alias-field"><span>is.gd/</span><input id="alias" type="text" maxlength="30" placeholder="nama-keren" autocomplete="off"></div>
+            <div class="custom-label"><label for="alias" data-i18n="aliasLabel">Custom alias <span>(opsional)</span></label><small data-i18n="aliasHint">Pilih akhiran link sendiri jika masih tersedia.</small></div>
+            <div class="alias-field"><span>da.gd/</span><input id="alias" type="text" maxlength="40" placeholder="nama-keren" autocomplete="off"></div>
           </div>
           <button class="primary-btn" id="submitBtn" type="submit"><span data-i18n="submit">Shorten link</span><b>↗</b></button>
-          <p class="fineprint" data-i18n="fineprint">Powered by is.gd. Custom alias mengikuti ketersediaan nama.</p>
+          <p class="fineprint" data-i18n="fineprint">Short link disediakan oleh da.gd. Alias mengikuti ketersediaan.</p>
         </form>
         <div class="result" id="result" hidden>
           <div class="result-head"><span class="success-icon">✓</span><div><strong data-i18n="success">Your link is ready</strong><small data-i18n="successSub">Copy it and share it anywhere.</small></div></div>
@@ -51,7 +52,7 @@
       <div class="history-list" id="historyList"><div class="empty-state"><span>⌁</span><p data-i18n="empty">Your shortened links will appear here.</p></div></div>
     </section>
   </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>linkora<span class="dot">.</span></span></a><span>Made for links that go places.</span><span>© 2026 LINKORA</span></footer>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>DLINKORA<span class="dot">.</span></span></a><span>Dreamer Linkora · Made for links that go places.</span><span>© 2026 DLINKORA</span></footer>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
