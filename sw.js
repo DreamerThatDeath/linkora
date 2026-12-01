@@ -1,11 +1,11 @@
-const CACHE_NAME = "dlinkora-pwa-v1";
+const CACHE_NAME = "dlinkora-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./icon.svg"
+  "./dlinkora-logo.svg"
 ];
 
 self.addEventListener("install", (event) => {
