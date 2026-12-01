@@ -247,8 +247,43 @@ $("clearHistory").addEventListener("click", () => {
   renderHistory();
 });
 
-if (localStorage.getItem("linkora-theme") === "light") {
-  document.body.classList.add("light");
+// PWA installation: show the install control only when the browser supports it.
+let deferredInstallPrompt = null;
+const installButton = $("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showToast(language === "id"
+      ? "Gunakan menu browser lalu pilih Tambahkan ke layar utama."
+      : "Open your browser menu and choose Add to Home screen.");
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+  showToast(language === "id" ? "DLINKORA berhasil dipasang!" : "DLINKORA installed!");
+});
+
+// Register the service worker so the website can be installed as a PWA.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("DLINKORA service worker registration failed:", error);
+    });
+  });
 }
+
 setLanguage();
 renderHistory();
