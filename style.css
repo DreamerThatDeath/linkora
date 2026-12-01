@@ -58,3 +58,13 @@ footer{max-width:1320px;margin:auto;padding:22px 42px;border-top:1px solid var(-
 @keyframes menuPop{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .brand{gap:9px}
 @media(max-width:760px){.brand-logo{width:34px;height:34px}.footer-brand .brand-logo{width:28px;height:28px}.menu-panel{top:58px;right:17px}}
+
+
+/* Floating Dreamer Studio and support links */
+.floating-links{position:fixed;left:20px;bottom:20px;z-index:25;display:flex;align-items:center;gap:9px}
+.floating-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(17,14,27,.94);color:var(--text);font:600 11px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.24);backdrop-filter:blur(12px);transition:transform .18s,border-color .18s,background .18s}
+.floating-links a:hover{transform:translateY(-2px);border-color:var(--purple);background:#211a31}
+.floating-brand img{width:25px;height:25px;object-fit:contain;border-radius:50%}
+.floating-saweria{color:#ffb8c8!important}
+.saweria-symbol{font-size:14px;line-height:1}
+@media(max-width:520px){.floating-links{left:12px;bottom:12px;gap:7px}.floating-links a{min-height:39px;padding:6px 10px;font-size:10px}.floating-brand img{width:23px;height:23px}}
