@@ -68,3 +68,23 @@ footer{max-width:1320px;margin:auto;padding:22px 42px;border-top:1px solid var(-
 .floating-saweria{color:#ffb8c8!important}
 .saweria-symbol{font-size:14px;line-height:1}
 @media(max-width:520px){.floating-links{left:12px;bottom:12px;gap:7px}.floating-links a{min-height:39px;padding:6px 10px;font-size:10px}.floating-brand img{width:23px;height:23px}}
+
+
+/* PixelPop-inspired footer layout, adapted to DLINKORA's dark palette */
+.site-footer{max-width:1320px;margin:0 auto;padding:22px 42px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px;color:var(--muted);font-size:10px}
+.site-footer .footer-brand{flex-shrink:0}
+.footer-note{display:flex;flex-direction:column;gap:6px;text-align:center;color:#d0c8e2;font-size:11px}
+.footer-note small{font-size:8px;letter-spacing:1.3px;color:var(--muted)}
+.footer-meta{display:flex;align-items:center;gap:20px;flex-shrink:0}
+.footer-meta>span{font-size:9px;color:var(--muted)}
+.studio-brand{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font:700 9px "DM Sans",sans-serif;letter-spacing:1px}
+.studio-brand img{width:36px;height:36px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);padding:4px}
+.studio-brand:hover{color:var(--purple)}
+.support-section{padding:32px 20px 38px;background:linear-gradient(180deg,rgba(124,58,237,.09),rgba(9,7,17,.25));border-top:1px solid var(--line);text-align:center}
+.support-inner{max-width:680px;margin:0 auto}
+.support-eyebrow{font-size:9px;font-weight:700;letter-spacing:2px;color:#bca6f6}
+.support-section h2{font:600 clamp(22px,3vw,30px) "Space Grotesk";letter-spacing:-1px;margin:9px 0 7px;color:var(--text)}
+.support-section p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 17px}
+.support-link{display:inline-flex;align-items:center;gap:5px;padding:11px 19px;border:1px solid rgba(190,164,255,.3);border-radius:10px;background:linear-gradient(100deg,#9b70f3,#7443d6);color:white;font:700 11px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 25px rgba(124,58,237,.2);transition:transform .18s,filter .18s}
+.support-link:hover{transform:translateY(-2px);filter:brightness(1.1)}
+@media(max-width:760px){.site-footer{padding:20px 17px;gap:16px;flex-wrap:wrap}.footer-note{order:3;width:100%;text-align:left;padding-top:13px;border-top:1px solid var(--line)}.footer-meta{margin-left:auto;gap:12px}.footer-meta>span{display:none}.studio-brand img{width:31px;height:31px}.support-section{padding:28px 18px 32px}}
