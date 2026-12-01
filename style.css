@@ -88,3 +88,22 @@ footer{max-width:1320px;margin:auto;padding:22px 42px;border-top:1px solid var(-
 .support-link{display:inline-flex;align-items:center;gap:5px;padding:11px 19px;border:1px solid rgba(190,164,255,.3);border-radius:10px;background:linear-gradient(100deg,#9b70f3,#7443d6);color:white;font:700 11px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 25px rgba(124,58,237,.2);transition:transform .18s,filter .18s}
 .support-link:hover{transform:translateY(-2px);filter:brightness(1.1)}
 @media(max-width:760px){.site-footer{padding:20px 17px;gap:16px;flex-wrap:wrap}.footer-note{order:3;width:100%;text-align:left;padding-top:13px;border-top:1px solid var(--line)}.footer-meta{margin-left:auto;gap:12px}.footer-meta>span{display:none}.studio-brand img{width:31px;height:31px}.support-section{padding:28px 18px 32px}}
+
+
+/* PixelPop footer structure reproduced for DLINKORA */
+.footer{padding:20px 4vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:none;margin:0;color:var(--muted)}
+.footer-wordmark{font:700 19px "Space Grotesk",sans-serif;letter-spacing:-1.2px;color:var(--text)}
+.footer-wordmark span{color:var(--purple)}
+.footer .mono{font:10px "DM Sans",sans-serif;letter-spacing:.12em;color:var(--muted)}
+.studio-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.studio-brand img{width:42px;height:42px;object-fit:contain;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.04);padding:3px}
+.studio-watermark{font:700 12px "DM Sans",sans-serif;letter-spacing:.12em}
+.support-section{padding:28px 4vw 34px;background:#171326;border-top:1px solid var(--line);text-align:center}
+.support-inner{max-width:680px;margin:0 auto}
+.support-section .mono{font-size:10px}
+.support-section h2{font:600 clamp(21px,3vw,30px) "Space Grotesk",sans-serif;color:var(--text);margin:8px 0 6px;letter-spacing:-1px}
+.support-section p{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.55}
+.support-link{display:inline-block;padding:10px 18px;background:linear-gradient(100deg,#9b70f3,#7443d6);color:#fff;border:1px solid rgba(190,164,255,.3);border-radius:9px;box-shadow:0 8px 22px rgba(124,58,237,.22);font-weight:700;font-size:12px;text-decoration:none;transition:.16s}
+.support-link:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.support-link:active{transform:translateY(1px);filter:brightness(.95)}
+@media(max-width:760px){.footer{padding:18px 17px;gap:12px}.footer .mono{font-size:8px}.studio-brand{gap:8px}.studio-brand img{width:36px;height:36px}.studio-watermark{font-size:10px}.support-section{padding:28px 4vw 34px}}
