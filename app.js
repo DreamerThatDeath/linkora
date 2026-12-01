@@ -4,7 +4,6 @@ let language = "id";
 let historyItems = [];
 const HISTORY_KEY = "dlinkora-history";
 
-// Keep links saved by the previous LINKORA version.
 try {
   historyItems = JSON.parse(
     localStorage.getItem(HISTORY_KEY) ||
@@ -18,60 +17,42 @@ try {
 
 const translations = {
   id: {
-    navShorten: "Buat link",
-    navRecent: "Link terbaru",
+    navShorten: "Buat link", navRecent: "Link terbaru",
     eyebrow: "DREAMER LINKORA",
     headline: 'Link panjang.<br><span>Cerita singkat.</span>',
     subhead: "Ubah URL panjang jadi link ringkas yang siap dibagikan. Cepat, simpel, tanpa drama.",
-    cardLabel: "PEMOTONG LINK",
-    urlLabel: "URL panjang kamu",
+    cardLabel: "PEMOTONG LINK", urlLabel: "URL panjang kamu",
     aliasLabel: 'Custom alias <span>(opsional)</span>',
-    aliasHint: "Pilih akhiran link sendiri jika masih tersedia.",
+    aliasHint: "Maksimal 16 karakter, hanya huruf dan angka.",
     submit: "Persingkat link",
-    fineprint: "Short link disediakan oleh da.gd. Alias mengikuti ketersediaan.",
-    success: "Link kamu siap",
-    successSub: "Salin dan bagikan ke mana saja.",
-    copy: "Salin",
-    another: "+ Persingkat link lain",
-    fast: "Redirect cepat",
-    simple: "Desain simpel",
-    free: "Gratis digunakan",
-    workspace: "RUANG KERJAMU",
-    recentTitle: "Link terbaru",
-    clear: "Hapus riwayat",
-    empty: "Link yang kamu persingkat akan muncul di sini.",
+    fineprint: "Didukung oleh spoo.me. Link akan diarahkan langsung ke tujuan.",
+    success: "Link kamu siap", successSub: "Salin dan bagikan ke mana saja.",
+    copy: "Salin", another: "+ Persingkat link lain",
+    fast: "Redirect langsung", simple: "Desain simpel", free: "Gratis digunakan",
+    workspace: "RUANG KERJAMU", recentTitle: "Link terbaru",
+    clear: "Hapus riwayat", empty: "Link yang kamu persingkat akan muncul di sini.",
     invalidUrl: "Masukkan URL valid yang diawali http:// atau https://.",
-    invalidAlias: "Alias hanya boleh berisi huruf, angka, tanda hubung (-), atau underscore (_).",
-    creating: "Sedang membuat...",
-    failed: "Gagal membuat link: "
+    invalidAlias: "Alias hanya boleh berisi huruf dan angka, maksimal 16 karakter.",
+    creating: "Sedang membuat...", failed: "Gagal membuat link: "
   },
   en: {
-    navShorten: "Shorten",
-    navRecent: "Recent links",
+    navShorten: "Shorten", navRecent: "Recent links",
     eyebrow: "DREAMER LINKORA",
     headline: 'Long links.<br><span>Short story.</span>',
     subhead: "Turn long URLs into neat, shareable links. Fast, simple, no drama.",
-    cardLabel: "LINK SHORTENER",
-    urlLabel: "Your long URL",
+    cardLabel: "LINK SHORTENER", urlLabel: "Your long URL",
     aliasLabel: 'Custom alias <span>(optional)</span>',
-    aliasHint: "Choose your own ending if it is available.",
+    aliasHint: "Up to 16 characters, letters and numbers only.",
     submit: "Shorten link",
-    fineprint: "Short links are provided by da.gd. Aliases are subject to availability.",
-    success: "Your link is ready",
-    successSub: "Copy it and share it anywhere.",
-    copy: "Copy",
-    another: "+ Shorten another link",
-    fast: "Fast redirects",
-    simple: "Simple by design",
-    free: "Free to use",
-    workspace: "YOUR WORKSPACE",
-    recentTitle: "Recent links",
-    clear: "Clear history",
-    empty: "Your shortened links will appear here.",
+    fineprint: "Powered by spoo.me. Links redirect directly to their destination.",
+    success: "Your link is ready", successSub: "Copy it and share it anywhere.",
+    copy: "Copy", another: "+ Shorten another link",
+    fast: "Direct redirect", simple: "Simple by design", free: "Free to use",
+    workspace: "YOUR WORKSPACE", recentTitle: "Recent links",
+    clear: "Clear history", empty: "Your shortened links will appear here.",
     invalidUrl: "Enter a valid URL starting with http:// or https://.",
-    invalidAlias: "Alias can contain only letters, numbers, hyphens (-), and underscores (_).",
-    creating: "Creating...",
-    failed: "Could not create link: "
+    invalidAlias: "Alias can contain only letters and numbers, up to 16 characters.",
+    creating: "Creating...", failed: "Could not create link: "
   }
 };
 
@@ -111,7 +92,6 @@ function escapeHtml(value) {
 
 function renderHistory() {
   const list = $("historyList");
-
   if (!historyItems.length) {
     list.innerHTML = '<div class="empty-state"><span>⌁</span><p>' +
       translations[language].empty + "</p></div>";
@@ -124,8 +104,7 @@ function renderHistory() {
       '<div class="history-info">' +
         '<a href="' + escapeHtml(item.short) + '" target="_blank" rel="noopener">' +
           escapeHtml(item.short) +
-        '</a>' +
-        '<p>' + escapeHtml(item.original) + '</p>' +
+        '</a><p>' + escapeHtml(item.original) + '</p>' +
       '</div>' +
       '<button class="history-copy" data-copy="' + index + '">' +
         (language === "id" ? "Salin" : "Copy") +
@@ -140,34 +119,37 @@ function renderHistory() {
   });
 }
 
-// da.gd returns the generated short URL as plain text, not JSON.
+// Spoo.me creates normal short URLs that redirect to the saved destination.
 async function shortenUrl(original, alias) {
-  const endpoint = new URL("https://da.gd/s");
-  endpoint.searchParams.set("url", original);
-  if (alias) endpoint.searchParams.set("shorturl", alias);
-
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
+  const payload = new URLSearchParams({ url: original });
+  if (alias) payload.set("alias", alias);
 
   try {
-    const response = await fetch(endpoint.toString(), {
-      method: "GET",
-      headers: { "Accept": "text/plain" },
+    const response = await fetch("https://spoo.me/", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: payload,
       signal: controller.signal,
       cache: "no-store"
     });
 
-    const body = (await response.text()).trim();
-
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(body || ("Server returned HTTP " + response.status));
+      throw new Error(data.detail || data.message || data.error ||
+        ("Provider returned HTTP " + response.status));
     }
 
-    if (!/^https?:\/\/da\.gd\/[A-Za-z0-9_-]+\/?$/i.test(body)) {
-      throw new Error(body || "Respons dari da.gd tidak dikenali. Coba lagi tanpa custom alias.");
+    const short = data.short_url;
+    if (typeof short !== "string" ||
+        !/^https:\/\/spoo\.me\/[A-Za-z0-9_-]+$/i.test(short)) {
+      throw new Error(data.detail || "Provider returned an invalid short URL.");
     }
-
-    return body;
+    return short;
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error(language === "id"
@@ -176,8 +158,8 @@ async function shortenUrl(original, alias) {
     }
     if (error instanceof TypeError) {
       throw new Error(language === "id"
-        ? "Tidak bisa terhubung ke da.gd. Periksa koneksi internet lalu coba lagi."
-        : "Could not connect to da.gd. Check your internet connection and try again.");
+        ? "Tidak bisa terhubung ke spoo.me. Periksa koneksi internet lalu coba lagi."
+        : "Could not connect to spoo.me. Check your internet connection and try again.");
     }
     throw error;
   } finally {
@@ -187,7 +169,6 @@ async function shortenUrl(original, alias) {
 
 $("shortenForm").addEventListener("submit", async (event) => {
   event.preventDefault();
-
   const original = $("longUrl").value.trim();
   const alias = $("alias").value.trim();
   const button = $("submitBtn");
@@ -198,11 +179,7 @@ $("shortenForm").addEventListener("submit", async (event) => {
   result.hidden = true;
 
   let parsed;
-  try {
-    parsed = new URL(original);
-  } catch {
-    parsed = null;
-  }
+  try { parsed = new URL(original); } catch { parsed = null; }
 
   if (!parsed || !["http:", "https:"].includes(parsed.protocol)) {
     errorBox.textContent = translations[language].invalidUrl;
@@ -210,7 +187,7 @@ $("shortenForm").addEventListener("submit", async (event) => {
     return;
   }
 
-  if (alias && !/^[A-Za-z0-9_-]{1,40}$/.test(alias)) {
+  if (alias && !/^[A-Za-z0-9]{1,16}$/.test(alias)) {
     errorBox.textContent = translations[language].invalidAlias;
     errorBox.hidden = false;
     return;
@@ -259,10 +236,8 @@ $("langToggle").addEventListener("click", () => {
 
 $("themeToggle").addEventListener("click", () => {
   document.body.classList.toggle("light");
-  localStorage.setItem(
-    "linkora-theme",
-    document.body.classList.contains("light") ? "light" : "dark"
-  );
+  localStorage.setItem("linkora-theme",
+    document.body.classList.contains("light") ? "light" : "dark");
 });
 
 $("clearHistory").addEventListener("click", () => {
@@ -275,6 +250,5 @@ $("clearHistory").addEventListener("click", () => {
 if (localStorage.getItem("linkora-theme") === "light") {
   document.body.classList.add("light");
 }
-
 setLanguage();
 renderHistory();
