@@ -11,7 +11,7 @@
   "theme_color": "#090711",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./dlinkora-logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
