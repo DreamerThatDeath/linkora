@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>LINKORA — Shorten the distance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">↗</span><span>linkora<span class="dot">.</span></span></a>
+    <nav><a href="#shorten" data-i18n="navShorten">Shorten</a><a href="#recent" data-i18n="navRecent">Recent links</a></nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+      <button class="lang-btn" id="langToggle">ID / EN</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="shorten">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">YOUR LINK, REIMAGINED</span></div>
+      <h1 data-i18n="headline">Long links.<br><span>Short story.</span></h1>
+      <p class="hero-copy" data-i18n="subhead">Ubah URL panjang jadi link ringkas yang siap dibagikan. Cepat, simpel, tanpa drama.</p>
+      <section class="shortener-card">
+        <div class="card-top"><span class="live-dot"></span><span data-i18n="cardLabel">LINK SHORTENER</span><span class="secure">↗ LINKORA</span></div>
+        <form id="shortenForm">
+          <label for="longUrl" data-i18n="urlLabel">URL panjang kamu</label>
+          <div class="url-field"><span class="field-icon">↗</span><input id="longUrl" type="url" placeholder="https://example.com/your/very/long/link" required autocomplete="url"></div>
+          <div class="custom-row">
+            <div class="custom-label"><label for="alias" data-i18n="aliasLabel">Custom alias <span>(opsional)</span></label><small data-i18n="aliasHint">Bikin bagian akhir link sesuai keinginanmu.</small></div>
+            <div class="alias-field"><span>is.gd/</span><input id="alias" type="text" maxlength="30" placeholder="nama-keren" autocomplete="off"></div>
+          </div>
+          <button class="primary-btn" id="submitBtn" type="submit"><span data-i18n="submit">Shorten link</span><b>↗</b></button>
+          <p class="fineprint" data-i18n="fineprint">Powered by is.gd. Custom alias mengikuti ketersediaan nama.</p>
+        </form>
+        <div class="result" id="result" hidden>
+          <div class="result-head"><span class="success-icon">✓</span><div><strong data-i18n="success">Your link is ready</strong><small data-i18n="successSub">Copy it and share it anywhere.</small></div></div>
+          <div class="result-link"><a id="shortUrl" href="#" target="_blank" rel="noopener"></a><button id="copyBtn" class="copy-btn" data-i18n="copy">Copy</button></div>
+          <button class="text-btn" id="makeAnother" data-i18n="another">+ Shorten another link</button>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+      <div class="trust-row"><span>✦ <span data-i18n="fast">Fast redirects</span></span><span>✦ <span data-i18n="simple">Simple by design</span></span><span>✦ <span data-i18n="free">Free to use</span></span></div>
+    </section>
+    <section class="recent-section" id="recent">
+      <div class="section-heading"><div><div class="eyebrow muted" data-i18n="workspace">YOUR WORKSPACE</div><h2 data-i18n="recentTitle">Recent links</h2></div><button class="clear-btn" id="clearHistory" data-i18n="clear">Clear history</button></div>
+      <div class="history-list" id="historyList"><div class="empty-state"><span>⌁</span><p data-i18n="empty">Your shortened links will appear here.</p></div></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↗</span><span>linkora<span class="dot">.</span></span></a><span>Made for links that go places.</span><span>© 2026 LINKORA</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
