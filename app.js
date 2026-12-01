@@ -33,7 +33,8 @@ const translations = {
     clear: "Hapus riwayat", empty: "Link yang kamu persingkat akan muncul di sini.",
     invalidUrl: "Masukkan URL valid yang diawali http:// atau https://.",
     invalidAlias: "Alias maksimal 14 karakter dan hanya boleh berisi huruf atau angka.",
-    creating: "Sedang membuat...", failed: "Gagal membuat link: "
+    creating: "Sedang membuat...", failed: "Gagal membuat link: ",
+    install: "Install PWA", languageLabel: "Bahasa: Indonesia", menuOpen: "Buka menu", menuClose: "Tutup menu"
   },
   en: {
     navShorten: "Shorten", navRecent: "Recent links",
@@ -52,7 +53,8 @@ const translations = {
     clear: "Clear history", empty: "Your shortened links will appear here.",
     invalidUrl: "Enter a valid URL starting with http:// or https://.",
     invalidAlias: "Alias must be up to 14 characters and use letters or numbers only.",
-    creating: "Creating...", failed: "Could not create link: "
+    creating: "Creating...", failed: "Could not create link: ",
+    install: "Install PWA", languageLabel: "Language: English", menuOpen: "Open menu", menuClose: "Close menu"
   }
 };
 
@@ -62,7 +64,9 @@ function setLanguage() {
     if (t[el.dataset.i18n]) el.innerHTML = t[el.dataset.i18n];
   });
   document.documentElement.lang = language;
-  $("langToggle").textContent = language === "id" ? "ID / EN" : "EN / ID";
+  $("langToggle").textContent = t.languageLabel;
+  $("menuToggle").setAttribute("aria-label",
+    $("menuToggle").getAttribute("aria-expanded") === "true" ? t.menuClose : t.menuOpen);
 }
 
 function showToast(message) {
@@ -228,10 +232,41 @@ $("makeAnother").addEventListener("click", () => {
   $("longUrl").focus();
 });
 
+const menuToggle = $("menuToggle");
+const siteMenu = $("siteMenu");
+
+function closeMenu() {
+  siteMenu.hidden = true;
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", translations[language].menuOpen);
+}
+
+menuToggle.addEventListener("click", () => {
+  const open = menuToggle.getAttribute("aria-expanded") === "true";
+  siteMenu.hidden = open;
+  menuToggle.setAttribute("aria-expanded", String(!open));
+  menuToggle.setAttribute("aria-label",
+    open ? translations[language].menuOpen : translations[language].menuClose);
+});
+
 $("langToggle").addEventListener("click", () => {
   language = language === "id" ? "en" : "id";
   setLanguage();
   renderHistory();
+});
+
+siteMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("click", (event) => {
+  if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+    closeMenu();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenu();
 });
 
 $("clearHistory").addEventListener("click", () => {
@@ -254,19 +289,20 @@ window.addEventListener("beforeinstallprompt", (event) => {
 installButton.addEventListener("click", async () => {
   if (!deferredInstallPrompt) {
     showToast(language === "id"
-      ? "Gunakan menu browser lalu pilih Tambahkan ke layar utama."
-      : "Open your browser menu and choose Add to Home screen.");
+      ? "Jika opsi install belum muncul, gunakan menu browser > Tambahkan ke layar utama."
+      : "If install is unavailable, use browser menu > Add to Home screen.");
+    closeMenu();
     return;
   }
 
   deferredInstallPrompt.prompt();
   await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
-  installButton.hidden = true;
+  closeMenu();
 });
 
 window.addEventListener("appinstalled", () => {
-  installButton.hidden = true;
+  closeMenu();
   showToast(language === "id" ? "DLINKORA berhasil dipasang!" : "DLINKORA installed!");
 });
 
