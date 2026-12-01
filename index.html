@@ -17,10 +17,16 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">↗</span><span>DLINKORA<span class="dot">.</span></span></a>
-    <nav><a href="#shorten" data-i18n="navShorten">Shorten</a><a href="#recent" data-i18n="navRecent">Recent links</a></nav>
     <div class="top-actions">
-      <button class="install-btn" id="installBtn" type="button" hidden><span>↓</span> Install app</button>
-      <button class="lang-btn" id="langToggle">ID / EN</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="menu-panel" id="siteMenu" hidden>
+      <a href="#shorten" data-i18n="navShorten">Buat link</a>
+      <a href="#recent" data-i18n="navRecent">Link terbaru</a>
+      <button class="menu-language" id="langToggle" type="button">Bahasa: Indonesia</button>
+      <button class="install-btn menu-install" id="installBtn" type="button"><span>↓</span><span data-i18n="install">Install PWA</span></button>
     </div>
   </header>
   <main>
